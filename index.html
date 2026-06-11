@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sanjeev Pingoliya — Social Media & YouTube Growth Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0A0F1E;
+    --bg2:       #0F1628;
+    --bg3:       #141D35;
+    --accent:    #4F8EF7;
+    --accent2:   #7BB0FF;
+    --gold:      #F0B429;
+    --text:      #F0EDE8;
+    --muted:     #8896A8;
+    --border:    rgba(79,142,247,0.18);
+    --card:      rgba(255,255,255,0.03);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #fff;
+    padding: 0.5rem 1.3rem; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -120px; right: -80px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(79,142,247,0.1); border: 1px solid var(--border);
+    color: var(--accent); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+  h1 .line2 { color: var(--accent); display: block; }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--muted); max-width: 560px;
+    line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(79,142,247,0.3);
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(79,142,247,0.4); }
+  .btn-secondary {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.85rem 2rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(79,142,247,0.06); }
+
+  /* Ticker */
+  .ticker-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); padding-top: 1.5rem;
+  }
+  .ticker {
+    display: flex; gap: 3rem; width: max-content;
+    animation: ticker-scroll 18s linear infinite;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  }
+  .ticker-dot { color: var(--accent); font-size: 1rem; line-height: 1; }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem; font-weight: 800; color: var(--accent);
+    line-height: 1; margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::after { content: ''; flex: 0 0 32px; height: 1px; background: var(--accent); opacity: 0.5; }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.025em; margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+  .about-left { position: sticky; top: 7rem; }
+  .about-name {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem;
+    font-weight: 700; margin-bottom: 0.3rem;
+  }
+  .about-title { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 1.5rem; }
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .contact-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+  .contact-list a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .contact-list a:hover { color: var(--accent); }
+  .contact-icon { font-size: 1rem; width: 1.2rem; text-align: center; }
+  .about-right p { color: var(--muted); line-height: 1.85; margin-bottom: 1.3rem; font-size: 1.02rem; font-weight: 300; }
+  .about-right p strong { color: var(--text); font-weight: 600; }
+  .avail-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .tag {
+    background: rgba(79,142,247,0.1); border: 1px solid var(--border);
+    color: var(--accent2); font-size: 0.78rem; font-weight: 500;
+    padding: 0.35rem 0.9rem; border-radius: 100px; white-space: nowrap;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--bg); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2.2rem; position: relative; overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .service-card:hover { border-color: rgba(79,142,247,0.4); background: rgba(79,142,247,0.05); }
+  .service-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .service-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .service-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  .service-features { margin-top: 1.2rem; list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .service-features li { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+  .service-features li::before { content: '→'; color: var(--accent); font-size: 0.75rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .project-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; position: relative;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .project-card:hover { border-color: rgba(79,142,247,0.4); transform: translateY(-3px); }
+  .project-tag {
+    display: inline-block; background: rgba(240,180,41,0.12);
+    border: 1px solid rgba(240,180,41,0.25); color: var(--gold);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.25rem 0.8rem; border-radius: 100px; margin-bottom: 1rem;
+  }
+  .project-card.govt .project-tag { background: rgba(79,142,247,0.1); border-color: var(--border); color: var(--accent); }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .project-role { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+  .project-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  .project-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .pill {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--muted); font-size: 0.75rem; padding: 0.22rem 0.7rem;
+    border-radius: 100px;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--bg); }
+  .ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .ach-card {
+    border-left: 2px solid var(--accent);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+    background: var(--card);
+  }
+  .ach-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.3rem; }
+  .ach-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .ach-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+
+  /* ── TESTIMONIAL ── */
+  #testimonial {
+    background: linear-gradient(135deg, rgba(79,142,247,0.08) 0%, transparent 60%), var(--bg2);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 6rem 4rem; text-align: center;
+  }
+  .quote-mark { font-size: 5rem; line-height: 0.8; color: var(--accent); opacity: 0.3; font-family: Georgia, serif; margin-bottom: 1.5rem; }
+  .quote-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 600;
+    max-width: 780px; margin: 0 auto 1.5rem;
+    line-height: 1.55; color: var(--text);
+  }
+  .quote-attr { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.06em; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .contact-headline { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1rem; }
+  .contact-headline span { color: var(--accent); }
+  .contact-body { color: var(--muted); line-height: 1.75; font-size: 1rem; font-weight: 300; margin-bottom: 2rem; }
+  .contact-methods { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-method {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-method:hover { border-color: var(--accent); background: rgba(79,142,247,0.06); }
+  .contact-method-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .contact-method-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.1rem; }
+  .contact-method-value { font-weight: 600; font-size: 0.95rem; }
+  .contact-right { display: flex; flex-direction: column; gap: 0.9rem; }
+  .avail-item {
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 1rem 1.5rem; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.88rem; color: var(--muted);
+  }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; flex-shrink: 0; box-shadow: 0 0 8px rgba(76,175,80,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 2rem 4rem; text-align: center;
+    color: var(--muted); font-size: 0.82rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-left { position: static; }
+    .services-grid, .ach-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .services-grid, .ach-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:sanjeev15pi@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for Projects · Rajasthan, India</div>
+    <h1>
+      Digital Growth<br>
+      <span class="line2">That's Measurable.</span>
+    </h1>
+    <p class="hero-sub">
+      I help brands, creators, and government bodies build powerful digital presences — through strategic content, YouTube growth, and AI-powered workflows that deliver real results.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Let's Work Together</a>
+      <a href="#projects" class="btn-secondary">View My Work</a>
+    </div>
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span class="ticker-item"><span class="ticker-dot">◆</span> YouTube Growth</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Social Media Management</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> AI Prompt Engineering</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Government Campaigns</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Content Strategy</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Channel Monetization</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Analytics & Reporting</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Brand Positioning</span>
+        <!-- duplicated for seamless scroll -->
+        <span class="ticker-item"><span class="ticker-dot">◆</span> YouTube Growth</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Social Media Management</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> AI Prompt Engineering</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Government Campaigns</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Content Strategy</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Channel Monetization</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Analytics & Reporting</span>
+        <span class="ticker-item"><span class="ticker-dot">◆</span> Brand Positioning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Monetized Channels</div></div>
+  <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Platforms Managed</div></div>
+  <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Govt. Campaigns</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Growth Mindset</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-label">About</div>
+      <div class="about-name">Sanjeev Pingoliya</div>
+      <div class="about-title">Social Media Manager · YouTube Growth Strategist · AI Prompting Expert</div>
+      <ul class="contact-list">
+        <li><span class="contact-icon">📍</span> Rajasthan, India</li>
+        <li><span class="contact-icon">📞</span><a href="tel:+919024944801">+91 9024944801</a></li>
+        <li><span class="contact-icon">📧</span><a href="mailto:sanjeev15pi@gmail.com">sanjeev15pi@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="about-right">
+      <p>I help brands, creators, organizations, and government initiatives build a powerful digital presence through <strong>strategic content, audience growth, and AI-powered workflows</strong>.</p>
+      <p>With hands-on experience managing social media campaigns, growing YouTube channels from scratch to monetization, and leveraging advanced AI prompting techniques, I focus on delivering measurable outcomes — not just posting content for the sake of posting.</p>
+      <p>From <strong>government awareness campaigns</strong> (National AYUSH Mission, Rajasthan Government) to <strong>monetized YouTube channels</strong> and <strong>spiritual content brands</strong>, I've worked across industries to create digital growth that lasts.</p>
+      <div class="avail-tags">
+        <span class="tag">Freelance Projects</span>
+        <span class="tag">Long-Term Contracts</span>
+        <span class="tag">Agency Collaborations</span>
+        <span class="tag">Government Campaigns</span>
+        <span class="tag">YouTube Consulting</span>
+        <span class="tag">AI Workflow Consulting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Do</div>
+  <h2>Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <div class="service-title">Social Media Management</div>
+      <p class="service-desc">End-to-end management of your brand's digital presence across all major platforms.</p>
+      <ul class="service-features">
+        <li>Instagram & Facebook</li>
+        <li>X (Twitter) & LinkedIn</li>
+        <li>Content calendars & scheduling</li>
+        <li>Community engagement</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">▶️</span>
+      <div class="service-title">YouTube Growth & Monetization</div>
+      <p class="service-desc">From zero to monetized — strategy, SEO, thumbnails, and audience development.</p>
+      <ul class="service-features">
+        <li>Channel & content strategy</li>
+        <li>SEO & thumbnail optimization</li>
+        <li>Audience growth planning</li>
+        <li>Monetization roadmap</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤖</span>
+      <div class="service-title">AI Prompt Engineering</div>
+      <p class="service-desc">Build smarter workflows that scale your content output without sacrificing quality.</p>
+      <ul class="service-features">
+        <li>ChatGPT workflow design</li>
+        <li>Content automation systems</li>
+        <li>AI-powered research pipelines</li>
+        <li>Productivity optimization</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎯</span>
+      <div class="service-title">Content Strategy</div>
+      <p class="service-desc">Data-backed planning that aligns every post, video, and campaign with your goals.</p>
+      <ul class="service-features">
+        <li>Content calendars</li>
+        <li>Campaign planning</li>
+        <li>Brand positioning</li>
+        <li>Audience development</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏛️</span>
+      <div class="service-title">Government Campaigns</div>
+      <p class="service-desc">Specialized experience in public awareness and government digital communication.</p>
+      <ul class="service-features">
+        <li>Public awareness campaigns</li>
+        <li>Healthcare communication</li>
+        <li>Community outreach</li>
+        <li>Performance reporting</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <div class="service-title">Analytics & Reporting</div>
+      <p class="service-desc">Clear, actionable reporting that shows exactly what's working and what to do next.</p>
+      <ul class="service-features">
+        <li>Performance tracking</li>
+        <li>Data-driven optimization</li>
+        <li>Platform analytics</li>
+        <li>Growth reporting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2>Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card govt">
+      <div class="project-tag">Government · Healthcare</div>
+      <div class="project-title">National AYUSH Mission Rajasthan</div>
+      <div class="project-role">Social Media Manager & Campaign Planner</div>
+      <p class="project-desc">Managed social media for Rajasthan's AYUSH Mission, driving public healthcare awareness and government outreach. Handled campaign planning, content execution, and detailed performance reporting.</p>
+      <div class="project-pills">
+        <span class="pill">Campaign Planning</span>
+        <span class="pill">Healthcare Comms</span>
+        <span class="pill">Govt Outreach</span>
+        <span class="pill">Analytics</span>
+      </div>
+    </div>
+    <div class="project-card govt">
+      <div class="project-tag">Government · Public Info</div>
+      <div class="project-title">Rajasthan Government Social Media</div>
+      <div class="project-role">Content Strategist & Digital Communicator</div>
+      <p class="project-desc">Supported multiple Rajasthan Government digital initiatives focused on awareness campaigns and community engagement, ensuring timely and accurate public information dissemination.</p>
+      <div class="project-pills">
+        <span class="pill">Content Strategy</span>
+        <span class="pill">Awareness Campaigns</span>
+        <span class="pill">Community Engagement</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">YouTube · Music</div>
+      <div class="project-title">BhimRaga</div>
+      <div class="project-role">YouTube SEO & Growth Strategist</div>
+      <p class="project-desc">Drove channel growth and monetization for BhimRaga through advanced YouTube SEO, strategic thumbnail optimization, and audience-focused content positioning.</p>
+      <div class="project-pills">
+        <span class="pill">YouTube SEO</span>
+        <span class="pill">Thumbnail Design</span>
+        <span class="pill">Monetization</span>
+        <span class="pill">Audience Growth</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">YouTube · Kids</div>
+      <div class="project-title">MimoNino TV</div>
+      <div class="project-role">Content Strategist & Growth Optimizer</div>
+      <p class="project-desc">Improved content performance and audience retention for a children's YouTube channel, with a focus on sustainable growth and a clear path to monetization.</p>
+      <div class="project-pills">
+        <span class="pill">Content Strategy</span>
+        <span class="pill">Growth Optimization</span>
+        <span class="pill">Monetization Support</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">Active · Brand</div>
+      <div class="project-title">Raghuvanta</div>
+      <div class="project-role">Social Media Strategist (Ongoing)</div>
+      <p class="project-desc">Currently managing full social media strategy, content planning, and brand positioning for Raghuvanta — building a consistent and engaging digital identity.</p>
+      <div class="project-pills">
+        <span class="pill">Social Strategy</span>
+        <span class="pill">Content Planning</span>
+        <span class="pill">Brand Positioning</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">Active · Spiritual</div>
+      <div class="project-title">Tatvaprerna</div>
+      <div class="project-role">Digital Brand Manager (Ongoing)</div>
+      <p class="project-desc">Building Tatvaprerna's spiritual content brand through targeted audience growth, digital branding, and content strategies tailored for a mindful, purpose-driven community.</p>
+      <div class="project-pills">
+        <span class="pill">Digital Branding</span>
+        <span class="pill">Audience Growth</span>
+        <span class="pill">Spiritual Content</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Results</div>
+  <h2>Key Achievements</h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-num">10+</div>
+      <div class="ach-title">Monetized YouTube Channels</div>
+      <p class="ach-desc">Successfully contributed to the growth and monetization of over 10 YouTube channels spanning multiple niches — music, kids, spiritual, and more.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">Gov.</div>
+      <div class="ach-title">Government Campaign Experience</div>
+      <p class="ach-desc">Executed digital campaigns for Rajasthan Government and National AYUSH Mission — combining public communication goals with performance-driven social media strategy.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">AI</div>
+      <div class="ach-title">AI-Powered Marketing Systems</div>
+      <p class="ach-desc">Implemented advanced AI prompting workflows that significantly improved content creation speed, campaign efficiency, and overall output quality.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">5+</div>
+      <div class="ach-title">Platforms, One Strategist</div>
+      <p class="ach-desc">Full multi-platform expertise: YouTube, Instagram, Facebook, X (Twitter), and LinkedIn — managed with a unified strategy and platform-specific execution.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">360°</div>
+      <div class="ach-title">Content + Growth + Automation</div>
+      <p class="ach-desc">Unlike generalist freelancers, I combine content strategy, growth tactics, and AI automation under one roof — for cohesive, efficient, and scalable digital growth.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">Data</div>
+      <div class="ach-title">Analytics-First Approach</div>
+      <p class="ach-desc">Every decision is backed by data. From platform analytics to performance reporting, I ensure clients always know exactly what's working and why.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">Sanjeev combines creativity, analytics, and AI-driven workflows to deliver content that performs. His understanding of audience psychology and platform algorithms helps brands achieve sustainable growth.</p>
+  <div class="quote-attr">— Client Testimonial</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Contact</div>
+      <h2 class="contact-headline">Let's Build Something<br><span>That Grows.</span></h2>
+      <p class="contact-body">Whether you're a creator, startup, organization, educational institution, or government body — I can help you build a stronger digital presence and achieve results that are real and measurable.</p>
+      <div class="contact-methods">
+        <a href="tel:+919024944801" class="contact-method">
+          <span class="contact-method-icon">📞</span>
+          <div>
+            <div class="contact-method-label">Phone / WhatsApp</div>
+            <div class="contact-method-value">+91 9024944801</div>
+          </div>
+        </a>
+        <a href="mailto:sanjeev15pi@gmail.com" class="contact-method">
+          <span class="contact-method-icon">📧</span>
+          <div>
+            <div class="contact-method-label">Email</div>
+            <div class="contact-method-value">sanjeev15pi@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <p style="color:var(--muted); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:0.5rem;">Available For</p>
+      <div class="avail-item"><span class="avail-dot"></span> Freelance Projects</div>
+      <div class="avail-item"><span class="avail-dot"></span> Long-Term Contracts</div>
+      <div class="avail-item"><span class="avail-dot"></span> Agency Collaborations</div>
+      <div class="avail-item"><span class="avail-dot"></span> Government Campaigns</div>
+      <div class="avail-item"><span class="avail-dot"></span> YouTube Growth Consulting</div>
+      <div class="avail-item"><span class="avail-dot"></span> AI Workflow Consulting</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sanjeev Pingoliya · Rajasthan, India · Built with purpose.</p>
+</footer>
+
+</body>
+</html>
